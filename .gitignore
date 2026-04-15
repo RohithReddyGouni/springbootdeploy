@@ -1,0 +1,38 @@
+# Tells Git which generated or machine-local files to never commit (keeps the repo clean).
+
+HELP.md
+# Maven compile output — always reproducible with mvn package.
+target/
+# Wrapper downloads this binary locally; it is not always checked in.
+.mvn/wrapper/maven-wrapper.jar
+# Allow nested target dirs under src if your layout uses them.
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS (Spring Tool Suite / Eclipse) ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/

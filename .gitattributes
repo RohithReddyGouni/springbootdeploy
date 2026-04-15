@@ -1,0 +1,4 @@
+# Normalizes line endings so scripts behave the same on Windows vs macOS/Linux in Git checkouts.
+
+/mvnw text eol=lf
+*.cmd text eol=crlf

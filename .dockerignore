@@ -1,0 +1,19 @@
+# Files and directories excluded from the Docker build context (smaller uploads, fewer cache misses).
+
+# Maven output — always rebuilt inside the image.
+target/
+
+# Version control metadata — not needed inside the image.
+.git
+.gitignore
+
+# IDE project files — not needed to run the app.
+.idea
+*.iml
+
+# Spring Initializr help — not used at runtime.
+HELP.md
+
+# Optional local deploy scripts / CI — add to image only if your Dockerfile COPY needs them.
+deploy/
+.github/

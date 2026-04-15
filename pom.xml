@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maven project descriptor: declares dependencies, Java version, and build plugins. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<!-- POM schema version used by Maven. -->
+	<modelVersion>4.0.0</modelVersion>
+	<!-- Inherit Spring Boot’s dependency versions and default plugin config (BOM). -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.5.13</version>
+		<!-- Empty relativePath: resolve parent from Maven Central, not the filesystem. -->
+		<relativePath/>
+	</parent>
+	<!-- Your project coordinates (groupId + artifactId + version). -->
+	<groupId>com.learndeployment</groupId>
+	<artifactId>springbootdeploy</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<!-- Project-wide settings; java.version drives compiler + runtime expectations. -->
+	<properties>
+		<java.version>17</java.version>
+	</properties>
+	<!-- Libraries your application needs at compile/runtime. -->
+	<dependencies>
+		<!-- Embedded Tomcat + Spring MVC for REST APIs (@RestController, etc.). -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<!-- Actuator: /actuator/health, /actuator/info, metrics — used by load balancers & ops. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+
+		<!-- JUnit 5, Mockito, Spring Test, MockMvc — only on the test classpath. -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<!-- How the project is built (plugins run goals like compile, test, package). -->
+	<build>
+		<plugins>
+			<!-- Packages a runnable fat JAR; build-info adds META-INF/build-info.properties for /actuator/info. -->
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<!-- Generates build metadata (version, time) consumed by BuildProperties in code. -->
+							<goal>build-info</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
